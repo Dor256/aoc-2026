@@ -11,6 +11,11 @@ Entry :: struct {
 	val, count: int,
 }
 
+Sort :: enum {
+    ASC,
+    DESC,
+}
+
 main :: proc() {
 	when ODIN_DEBUG {
 		track: mem.Tracking_Allocator
@@ -31,8 +36,8 @@ main :: proc() {
 	entries, _ := parse()
 	defer delete(entries)
 
-	p1 := part1(entries[:])
-	p2 := part2(entries[:])
+	p1 := solve(entries[:], .DESC)
+	p2 := solve(entries[:], .ASC)
 
 	fmt.println(p1)
 	fmt.println(p2)
@@ -73,10 +78,17 @@ sorted_entries :: proc(lines: []string) -> [dynamic]Entry {
 	return entries
 }
 
-part1 :: proc(entries: []Entry) -> int {
-	slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
-		return a.count > b.count
-	})
+solve :: proc(entries: []Entry, sort_order: Sort) -> int {
+    switch sort_order {
+    case .ASC:
+        slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
+                return a.count > b.count
+	    })
+    case .DESC:
+        slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
+                return a.count < b.count
+        })
+    }
 
 	result := 1
 	for i in 0 ..< 3 {
@@ -85,14 +97,3 @@ part1 :: proc(entries: []Entry) -> int {
 	return result
 }
 
-part2 :: proc(entries: []Entry) -> int {
-	slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
-		return a.count < b.count
-	})
-
-	result := 1
-	for i in 0 ..< 3 {
-		result *= entries[i].val
-	}
-	return result
-}
