@@ -39,7 +39,7 @@ main :: proc() {
         return
 	}
 
-	entries, _ := parse(string(data))
+	entries := parse(string(data))
 	defer delete(entries)
 
 	p1 := solve(entries[:], .DESC)
@@ -50,11 +50,11 @@ main :: proc() {
 	free_all(context.temp_allocator)
 }
 
-parse :: proc(input: string) -> ([dynamic]Entry, bool) {
+parse :: proc(input: string) -> [dynamic]Entry {
 	lines := strings.split_lines(strings.trim_space(input), context.temp_allocator)
 	entries := sorted_entries(lines)
 
-	return entries, true
+	return entries
 }
 
 sorted_entries :: proc(lines: []string) -> [dynamic]Entry {
