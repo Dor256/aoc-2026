@@ -27,7 +27,7 @@ test_part_1 :: proc(t: ^testing.T) {
 43
 76
 `
-	entries, _ := parse(input)
+	entries := parse(input)
 	defer delete(entries)
 	res := solve(entries[:], .DESC)
 
@@ -59,7 +59,7 @@ test_part_2 :: proc(t: ^testing.T) {
 43
 76
 `
-	entries, _ := parse(input)
+	entries := parse(input)
 	defer delete(entries)
 	res := solve(entries[:], .ASC)
 
