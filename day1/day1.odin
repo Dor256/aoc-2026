@@ -33,7 +33,13 @@ main :: proc() {
 		}
 	}
 
-	entries, _ := parse()
+    data, file_err := os.read_entire_file("day1/input.txt", context.temp_allocator)
+    if file_err != nil {
+        fmt.println("Error", file_err)
+        return
+	}
+
+	entries, _ := parse(string(data))
 	defer delete(entries)
 
 	p1 := solve(entries[:], .DESC)
@@ -44,14 +50,8 @@ main :: proc() {
 	free_all(context.temp_allocator)
 }
 
-parse :: proc() -> ([dynamic]Entry, bool) {
-	data, file_err := os.read_entire_file("day1/input.txt", context.temp_allocator)
-	if file_err != nil {
-		fmt.println("Error", file_err)
-		return nil, false
-	}
-
-	lines := strings.split_lines(strings.trim_space(string(data)), context.temp_allocator)
+parse :: proc(input: string) -> ([dynamic]Entry, bool) {
+	lines := strings.split_lines(strings.trim_space(input), context.temp_allocator)
 	entries := sorted_entries(lines[:])
 
 	return entries, true
@@ -80,11 +80,11 @@ sorted_entries :: proc(lines: []string) -> [dynamic]Entry {
 
 solve :: proc(entries: []Entry, sort_order: Sort) -> int {
     switch sort_order {
-    case .ASC:
+    case .DESC:
         slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
                 return a.count > b.count
 	    })
-    case .DESC:
+    case .ASC:
         slice.sort_by(entries[:], proc(a, b: Entry) -> bool {
                 return a.count < b.count
         })
