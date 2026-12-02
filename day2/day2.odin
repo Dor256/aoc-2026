@@ -3,12 +3,11 @@ package day2
 import "core:fmt"
 import "core:log"
 import "core:os"
-import "core:slice"
 import "core:strings"
-import "core:unicode/utf8"
+import "core:mem"
 
-WAYPOINT_LEN :: 6
-WAYPOINTS: [WAYPOINT_LEN]rune = {'r', 'o', 'y', 'g', 'b', 'v'}
+WAYPOINTS_LEN :: 6
+WAYPOINTS: [WAYPOINTS_LEN]rune = {'r', 'o', 'y', 'g', 'b', 'v'}
 
 main :: proc() {
 	context.logger = log.create_console_logger()
@@ -45,41 +44,30 @@ part1 :: proc(program: string) -> int {
 	robot_pos := 0
 	for cmd in program {
 		robot_pos += 1
-		for cmd != WAYPOINTS[robot_pos % WAYPOINT_LEN] do robot_pos += 1
+		for cmd != WAYPOINTS[robot_pos % WAYPOINTS_LEN] do robot_pos += 1
 	}
 	return robot_pos
 }
 
+
 sort_instructions_by_distance :: proc(program: string) -> string {
-	runes := slice.to_dynamic(utf8.string_to_runes(program, context.temp_allocator))
-	defer delete(runes)
-	res := make([dynamic]rune, context.temp_allocator)
+    frequency_buckets: [128]int
+    for instruction in program {
+        frequency_buckets[instruction] += 1
+    }
+    result := strings.builder_make_len_cap(0, len(program), context.temp_allocator)
 
-	// Robot must start at red waypoint
-	red_waypoint, _ := slice.linear_search(runes[:], 'r')
-
-	append(&res, runes[red_waypoint])
-	ordered_remove(&runes, red_waypoint)
-	for len(runes) > 0 {
-		init_idx, _ := slice.linear_search(WAYPOINTS[:], res[len(res) - 1])
-		for {
-			waypoint := WAYPOINTS[init_idx %% WAYPOINT_LEN]
-			idx, found := slice.linear_search(runes[:], waypoint)
-			init_idx -= 1
-
-			if found {
-				append(&res, waypoint)
-				ordered_remove(&runes, idx)
-				break
-			}
-		}
-	}
-	return utf8.runes_to_string(res[:])
+    for i in 0 ..< WAYPOINTS_LEN {
+        // Start with 0 (r) and walk backwards
+        waypoint := WAYPOINTS[-i %% WAYPOINTS_LEN]
+        for _ in 0 ..< frequency_buckets[waypoint] {
+            strings.write_rune(&result, waypoint)
+        }
+    }
+    return strings.to_string(result)
 }
 
 part2 :: proc(program: string) -> int {
 	new_instructions := sort_instructions_by_distance(program)
-	defer delete(new_instructions)
-
 	return part1(new_instructions)
 }
