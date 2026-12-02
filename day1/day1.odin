@@ -5,7 +5,6 @@ import "core:os"
 import "core:slice"
 import "core:strconv"
 import "core:strings"
-import "core:mem"
 
 Entry :: struct {
 	val, count: int,
@@ -17,22 +16,6 @@ Sort :: enum {
 }
 
 main :: proc() {
-	when ODIN_DEBUG {
-		track: mem.Tracking_Allocator
-		mem.tracking_allocator_init(&track, context.allocator)
-		context.allocator = mem.tracking_allocator(&track)
-
-		defer {
-			if len(track.allocation_map) > 0 {
-				fmt.eprintf("=== %v allocations not freed: ===\n", len(track.allocation_map))
-				for _, entry in track.allocation_map {
-					fmt.eprintf("- %v bytes @ %v\n", entry.size, entry.location)
-				}
-			}
-			mem.tracking_allocator_destroy(&track)
-		}
-	}
-
     data, file_err := os.read_entire_file("day1/input.txt", context.temp_allocator)
     if file_err != nil {
         fmt.println("Error", file_err)
