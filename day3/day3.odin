@@ -18,7 +18,7 @@ main :: proc() {
 	solve()
 }
 
-solve :: proc(input: Maybe(string) = nil) -> int {
+solve :: proc(input: Maybe(string) = nil) -> (int, int) {
 	tree_map, ok := input.?
 	if !ok {
 		data, file_err := os.read_entire_file("day3/input.txt", context.temp_allocator)
@@ -32,7 +32,7 @@ solve :: proc(input: Maybe(string) = nil) -> int {
 	p2 := part2(&grid)
 
 	free_all(context.temp_allocator)
-	return p1
+	return p1, p2
 }
 
 delete_grid :: proc(grid: Grid) {

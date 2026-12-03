@@ -27,11 +27,9 @@ test_part_1 :: proc(t: ^testing.T) {
 43
 76
 `
-	entries := parse(input)
-	defer delete(entries)
-	res := solve(entries[:], .DESC)
+	p1, _ := solve(input)
 
-	testing.expect(t, res == 186276)
+	testing.expect(t, p1 == 186276)
 }
 
 @(test)
@@ -59,9 +57,7 @@ test_part_2 :: proc(t: ^testing.T) {
 43
 76
 `
-	entries := parse(input)
-	defer delete(entries)
-	res := solve(entries[:], .ASC)
+	_, p2 := solve(input)
 
-	testing.expect(t, res == 193050)
+	testing.expect(t, p2 == 193050)
 }

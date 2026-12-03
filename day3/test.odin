@@ -9,8 +9,8 @@ test_part_1 :: proc(t: ^testing.T) {
 .##.
 #..#`
 
-    squares := solve(input)
-    testing.expect_value(t, squares, 2)
+    p1, _ := solve(input)
+    testing.expect_value(t, p1, 2)
 }
 
 
@@ -22,8 +22,8 @@ test_part_1_2 :: proc(t: ^testing.T) {
 .....
 #.#.#`
 
-    squares := solve(input)
-    testing.expect_value(t, squares, 5)
+    p1, _ := solve(input)
+    testing.expect_value(t, p1, 5)
 }
 
 @(test)
@@ -34,13 +34,13 @@ test_part_1_3 :: proc(t: ^testing.T) {
 #####
 #####`
 
-    squares := solve(input)
-    testing.expect_value(t, squares, 30)
+    p1, _ := solve(input)
+    testing.expect_value(t, p1, 30)
 }
 
 @(test)
 solve_part_1 :: proc(t: ^testing.T) {
-    p1 := solve()
+    p1, _ := solve()
     testing.expect_value(t, p1, 387)
 
 }
@@ -52,7 +52,7 @@ test_part_2 :: proc(t: ^testing.T) {
 .....
 .....
 #...#`
-    p2 := solve(input)
+    _, p2 := solve(input)
     testing.expect_value(t, p2, 1)
 }
 
@@ -63,7 +63,7 @@ test_part_2_2 :: proc(t: ^testing.T) {
 .....
 #....
 ...#.`
-    p2 := solve(input)
+    _, p2 := solve(input)
     testing.expect_value(t, p2, 1)
 }
 
@@ -74,7 +74,7 @@ test_part_2_3 :: proc(t: ^testing.T) {
 ##.##
 .#.#.
 .##.#`
-    p2 := solve(input)
+    _, p2 := solve(input)
     testing.expect_value(t, p2, 5)
 }
 
@@ -88,14 +88,14 @@ test_part_2_4 :: proc(t: ^testing.T) {
 #######
 #######`
 
-    p2 := solve(input)
+    _, p2 := solve(input)
     testing.expect_value(t, p2, 196)
 }
 
 
 @(test)
 solve_part_2 :: proc(t: ^testing.T) {
-    p2 := solve()
+    _, p2 := solve()
     testing.expect_value(t, p2, 1916)
 }
 

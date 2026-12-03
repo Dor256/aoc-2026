@@ -1,6 +1,5 @@
 package day2
 
-import "core:log"
 import "core:os"
 import "core:strings"
 
@@ -8,15 +7,21 @@ WAYPOINTS_LEN :: 6
 WAYPOINTS: [WAYPOINTS_LEN]rune = {'r', 'o', 'y', 'g', 'b', 'v'}
 
 main :: proc() {
-	data, file_err := os.read_entire_file("day2/input.txt", context.temp_allocator)
-	program := strings.trim_space(string(data))
+    solve()
+}
+
+solve :: proc(input: Maybe(string) = nil) -> (int, int) {
+    program, ok := input.?
+    if !ok {
+        data, file_err := os.read_entire_file("day2/input.txt", context.temp_allocator)
+        program = strings.trim_space(string(data))
+    }
 
 	p1 := part1(program)
 	p2 := part2(program)
 
-	log.info(p1)
-	log.info(p2)
 	free_all(context.temp_allocator)
+    return p1, p2
 }
 
 
