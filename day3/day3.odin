@@ -177,17 +177,17 @@ part2 :: proc(grid: ^Grid) -> int {
             dx := b.x - a.x
             dy := b.y - a.y
 
-            s1c1 := Point{b.x - dy, b.y + dx}
-            s1c2 := Point{a.x - dy, a.y + dx}
+            side1_v1 := Point{b.x - dy, b.y + dx}
+            side1_v2 := Point{a.x - dy, a.y + dx}
 
-            s2c1 := Point{b.x + dy, b.y - dx}
-            s2c2 := Point{a.x + dy, a.y - dx}
+            side2_v1 := Point{b.x + dy, b.y - dx}
+            side2_v2 := Point{a.x + dy, a.y - dx}
 
-            if grid.points[s1c1] == '#' && grid.points[s1c2] == '#'{
+            if grid.points[side1_v1 ] == '#' && grid.points[side1_v2] == '#'{
                 count += 1
             }
 
-            if grid.points[s2c1] == '#' && grid.points[s2c2] == '#' {
+            if grid.points[side2_v1] == '#' && grid.points[side2_v2] == '#' {
                 count += 1
             }
         }
