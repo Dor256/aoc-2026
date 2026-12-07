@@ -7,6 +7,7 @@ import "core:os"
 import "core:slice"
 import "core:strconv"
 import "core:strings"
+import "../utils/set"
 
 
 Mult :: struct {
@@ -33,8 +34,6 @@ Button :: union {
 	Octal,
 	int,
 }
-
-Int_Set :: map[int]struct{}
 
 main :: proc() {
 	solve()
@@ -106,7 +105,7 @@ part1 :: proc(buttons: []Button) -> int {
 	nums := press_buttons(permutations[:])
 
 	sum := 0
-	for num in nums {
+	for num in nums.data {
 		sum += num
 	}
 	return sum
@@ -144,14 +143,15 @@ get_button_permutations :: proc(permutations: ^[dynamic][]Button, buttons: []But
 	backtrack(&state)
 }
 
-press_buttons :: proc(permutations: [][]Button) -> map[int]struct{} {
-	available_nums := make(map[int]struct{}, context.temp_allocator)
-	available_nums[0] = {}
+press_buttons :: proc(permutations: [][]Button) -> set.Set(int) {
+    available_nums: set.Set(int)
+    set.init(&available_nums, context.temp_allocator)
+    set.add(&available_nums, 0)
 
 	for buttons in permutations {
         state := 0
         for button in buttons do state = press_button(state, button)
-		available_nums[state] = {}
+        set.add(&available_nums, state)
 	}
 	return available_nums
 }
@@ -165,7 +165,10 @@ part2 :: proc(buttons: []Button) -> int {
 }
 
 bfs :: proc(buttons: []Button, start: int) -> []int {
-	visited := make(Int_Set, context.temp_allocator)
+    visited: set.Set(int)
+    set.init(&visited)
+    defer set.destroy(&visited)
+
 	q: queue.Queue(int)
 	queue.init(&q)
     defer queue.destroy(&q)
@@ -179,8 +182,8 @@ bfs :: proc(buttons: []Button, start: int) -> []int {
 		for button in buttons {
 			value := press_button(node, button)
 
-            if value < 10000 && value not_in visited {
-                visited[value] = {}
+            if value < 10000 && !set.has(visited, value) {
+                set.add(&visited, value)
                 queue.push_back(&q, value)
             }
 		}
