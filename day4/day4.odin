@@ -4,10 +4,6 @@ import "core:os"
 import "core:slice"
 import "core:strings"
 
-main :: proc() {
-	solve()
-}
-
 solve :: proc(input: Maybe(string) = nil) -> (int, int) {
 	raw, ok := input.?
 	if !ok {

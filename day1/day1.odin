@@ -15,10 +15,6 @@ Sort :: enum {
 	DESC,
 }
 
-main :: proc() {
-    solve()
-}
-
 solve :: proc(input: Maybe(string) = nil) -> (int, int) {
 	raw, ok := input.?
 	if !ok {

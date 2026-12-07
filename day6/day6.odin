@@ -9,10 +9,6 @@ import "core:strconv"
 import "core:strings"
 
 
-main :: proc() {
-	solve()
-}
-
 solve :: proc(input: Maybe(string) = nil) -> (int, [2]int) {
 	raw, ok := input.?
 	if !ok {

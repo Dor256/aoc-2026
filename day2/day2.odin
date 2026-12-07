@@ -6,10 +6,6 @@ import "core:strings"
 WAYPOINTS_LEN :: 6
 WAYPOINTS: [WAYPOINTS_LEN]rune = {'r', 'o', 'y', 'g', 'b', 'v'}
 
-main :: proc() {
-    solve()
-}
-
 solve :: proc(input: Maybe(string) = nil) -> (int, int) {
     program, ok := input.?
     if !ok {

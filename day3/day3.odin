@@ -14,10 +14,6 @@ Grid :: struct {
 	rows, cols: int,
 }
 
-main :: proc() {
-	solve()
-}
-
 solve :: proc(input: Maybe(string) = nil) -> (int, int) {
 	tree_map, ok := input.?
 	if !ok {
